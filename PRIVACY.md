@@ -1,8 +1,8 @@
 # Agent Safe Mode Privacy Policy
 
-Effective date: **\[FILL IN\]**
+Effective date: **\[2026/11/28]**
 
-Agent Safe Mode ("the extension") is a Chrome extension made by Abdelali Ouhsine **\[FILL IN: or your business name\]**. This policy explains what the extension does with information.
+Agent Safe Mode ("the extension") is a Chrome extension made by Abdelali Ouhsine **\[agent safe mode\]**. This policy explains what the extension does with information.
 
 **Summary**: the extension does not collect, send, sell or share any personal data. Everything it does happens on your device.
 
@@ -28,5 +28,5 @@ This information is not synced to your Google account and is not sent anywhere. 
 
 **Changes to this policy** If the extension changes in a way that affects this policy, the policy will be updated here with a new effective date before the change is released.
 
-**Contact** Questions about this policy: **\[FILL IN: contact email\]**
+**Contact** Questions about this policy: **\[abdaliouhssin@gmail.com]**
 
