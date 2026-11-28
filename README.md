@@ -24,7 +24,7 @@ The usual advice is "disable other extensions that might interfere", without say
 
 The extension is not on the Chrome Web Store yet.
 
-1. Download or clone this repository.
+1. Get a copy of this repository from the owner (see License).
 2. Open `chrome://extensions` and switch on **Developer mode**.
 3. Click **Load unpacked** and choose the `extension/` folder.
 4. Pin Agent Safe Mode to the toolbar.
@@ -62,3 +62,7 @@ npm run test:e2e      # loads the extension in Chrome; CHROME_CHANNEL=chromium f
 ```
 
 A bilingual (English and Arabic) explainer is in [docs/](docs/).
+
+## License
+
+Copyright (c) 2026 Abdelali Ouhsine. All rights reserved. You may view the code, but you may not copy, change, share or sell it without written permission. See [LICENSE](LICENSE).

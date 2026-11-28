@@ -2,6 +2,7 @@
   "name": "agent-safe-mode",
   "version": "0.2.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "test": "node tests/risk.test.mjs && node tests/agents.test.mjs",
