@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Agent Safe Mode</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icons/icon32.png" alt="" width="22" height="22">
+      <h1>Agent Safe Mode</h1>
+    </div>
+    <p id="summary" class="summary">Scanning extensions…</p>
+    <button id="toggle" class="toggle" disabled>…</button>
+    <label class="level">
+      Switch off:
+      <select id="minLevel">
+        <option value="3">High risk only</option>
+        <option value="2">High + Medium risk</option>
+      </select>
+    </label>
+    <p id="error" class="error" hidden></p>
+    <section id="agents" class="agents" hidden>
+      <label id="leadRow" class="level" hidden>
+        Agent working now:
+        <select id="lead"></select>
+      </label>
+      <p id="leadNow" class="lead-now" hidden></p>
+      <label class="level">
+        If another agent starts:
+        <select id="guardMode">
+          <option value="pause">Pause it</option>
+          <option value="warn">Only warn me</option>
+        </select>
+      </label>
+      <div id="paused"></div>
+      <p id="warning" class="warning" hidden></p>
+    </section>
+  </header>
+  <main>
+    <ul id="list" class="list"></ul>
+  </main>
+  <footer>Tick <b>Keep on</b> for your AI agent and any extension you trust.</footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Agent Safe Mode",
+  "version": "0.2.0",
+  "description": "Find extensions that can break or hijack your browser AI agent, and switch them off with one click while the agent works.",
+  "permissions": [
+    "management",
+    "storage",
+    "notifications"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Agent Safe Mode",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

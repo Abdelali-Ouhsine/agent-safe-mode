@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Dummy Ad Blocker","version":"1.0","permissions":["declarativeNetRequest"],"host_permissions":["<all_urls>"]}

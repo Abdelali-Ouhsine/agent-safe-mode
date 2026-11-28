@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Agent Safe Mode — Product Explainer</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Inter", "Noto Sans Arabic", sans-serif; font-size: 11pt; line-height: 1.55; color: #1c2430; }
+  .ar { font-family: "Noto Sans Arabic", "Inter", sans-serif; font-size: 11.5pt; line-height: 1.85; }
+  .ltr { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+  /* Cover */
+  .cover { height: 263mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; page-break-after: always; }
+  .cover img { width: 110px; height: 110px; margin-bottom: 22px; }
+  .cover h1 { font-size: 34pt; margin: 0 0 10px; color: #0f3d91; letter-spacing: -0.5px; }
+  .cover .tag-en { font-size: 14pt; color: #33404f; margin: 0 0 6px; max-width: 140mm; }
+  .cover .tag-ar { font-family: "Noto Sans Arabic", sans-serif; font-size: 15pt; color: #33404f; margin: 0 0 30px; direction: rtl; max-width: 140mm; }
+  .cover .meta { font-size: 10pt; color: #6b7785; border-top: 1px solid #d6dce4; padding-top: 14px; width: 110mm; }
+  .cover .langs { margin-top: 26px; display: flex; gap: 12px; }
+  .cover .langs span { border: 1px solid #c8d3e3; border-radius: 20px; padding: 5px 16px; font-size: 10.5pt; color: #0f3d91; }
+
+  /* Sections */
+  .lang-part { page-break-before: always; }
+  .lang-part:first-of-type { page-break-before: auto; }
+  .part-head { background: #0f3d91; color: #fff; border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .part-head img { width: 40px; height: 40px; background: #fff; border-radius: 9px; padding: 4px; }
+  .part-head h2 { margin: 0; font-size: 18pt; }
+  .part-head p { margin: 2px 0 0; font-size: 10pt; opacity: .85; }
+
+  h3 { font-size: 13pt; color: #0f3d91; margin: 20px 0 8px; display: flex; align-items: center; gap: 8px; page-break-after: avoid; }
+  h3 .num { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: #e7eefb; color: #0f3d91; font-size: 10pt; align-items: center; justify-content: center; flex: none; }
+  p { margin: 0 0 8px; }
+  ul { margin: 0 0 8px; padding-inline-start: 20px; }
+  li { margin-bottom: 4px; }
+
+  .oneliner { background: #f1f5fc; border-inline-start: 4px solid #1f6feb; border-radius: 6px; padding: 12px 14px; font-size: 12pt; }
+  .card-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+  .card { border: 1px solid #dfe5ee; border-radius: 8px; padding: 10px 12px; break-inside: avoid; }
+  .card b { color: #0f3d91; display: block; margin-bottom: 3px; }
+  .card.warn b { color: #b42318; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; break-inside: avoid; }
+  .step { background: #f7f9fc; border: 1px solid #dfe5ee; border-radius: 8px; padding: 10px; }
+  .step .n { width: 26px; height: 26px; border-radius: 50%; background: #1f6feb; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 10.5pt; margin-bottom: 6px; }
+  .step b { display: block; margin-bottom: 3px; font-size: 10.5pt; }
+  .step > span { font-size: 9.5pt; color: #45515e; display: block; line-height: 1.45; }
+  .ar .step > span { line-height: 1.7; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 1px solid #dfe5ee; padding: 7px 9px; vertical-align: top; text-align: start; }
+  th { background: #f1f5fc; color: #0f3d91; }
+  .lvl { display: inline-block; font-weight: 700; font-size: 9.5pt; padding: 1px 9px; border-radius: 10px; white-space: nowrap; }
+  .l3 { background: #fde8e7; color: #b42318; }
+  .l2 { background: #fff4e0; color: #9a5b00; }
+  .l1 { background: #eef2f6; color: #4a5560; }
+  .l0 { background: #e6f4ea; color: #1e7b34; }
+
+  .shot { display: flex; gap: 14px; align-items: flex-start; break-inside: avoid; margin: 8px 0; }
+  .shot img { width: 62mm; border: 1px solid #d6dce4; border-radius: 8px; flex: none; }
+  .shot .cap { font-size: 10pt; color: #45515e; }
+
+  .example { background: #fbfcfe; border: 1px dashed #b8c6dc; border-radius: 8px; padding: 10px 14px; break-inside: avoid; }
+  .status { background: #e6f4ea; border-radius: 8px; padding: 10px 14px; color: #1a4d2a; }
+  .keep-together { break-inside: avoid; }
+  .nw { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <img src="icon128.png" alt="">
+  <h1>Agent Safe Mode</h1>
+  <p class="tag-en">Protect your browser AI agent from the extensions that break it or hijack it.</p>
+  <p class="tag-ar">احمِ وكيل الذكاء الاصطناعي في متصفحك من الإضافات التي تعطّله أو تستولي عليه.</p>
+  <div class="meta">Product explainer · Chrome extension · Version 0.1 · November 2026</div>
+  <div class="langs"><span>English · page 2</span><span class="ar" dir="rtl">العربية · الصفحة 5</span></div>
+</section>
+
+<!-- ============ ENGLISH ============ -->
+<section class="lang-part" lang="en" dir="ltr">
+  <div class="part-head">
+    <img src="icon128.png" alt="">
+    <div><h2>Agent Safe Mode</h2><p>English explainer</p></div>
+  </div>
+
+  <h3><span class="num">1</span>In one sentence</h3>
+  <p class="oneliner">Agent Safe Mode is a Chrome extension that finds the other extensions able to break or hijack your browser AI agent, and switches them off with one click while the agent works.</p>
+
+  <h3><span class="num">2</span>The problem</h3>
+  <p>AI agents such as Claude in Chrome, Gemini in Chrome, Copilot in Edge and Perplexity Comet now click, type and fill in forms for you inside the browser. They share that browser with all your other extensions. Ad blockers, coupon tools, translators and VPN extensions can change the pages and the network traffic the agent reads. This causes two problems:</p>
+  <div class="card-pair">
+    <div class="card"><b>1. Breakage</b>The agent can't see the page properly, clicks the wrong element, or the task fails. Claude's own troubleshooting guide tells users to disable other extensions that might interfere, but it doesn't say which ones.</div>
+    <div class="card warn"><b>2. Hijacking</b>2026 research called "BragJack" showed that a malicious extension can tamper with the traffic the browser's AI trusts (Chrome CVE-2026-0628, Edge CVE-2026-55945).</div>
+  </div>
+  <p>Today there is no simple way to know which extensions cause the problem. The only advice is to disable them by hand, one by one.</p>
+
+  <h3><span class="num">3</span>How it works</h3>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><b>Scan</b><span>Reads the list of installed extensions and their permissions.</span></div>
+    <div class="step"><div class="n">2</div><b>Rate</b><span>Gives each one a risk level, with reasons in plain language.</span></div>
+    <div class="step"><div class="n">3</div><b>Safe Mode on</b><span>One click switches off the risky extensions. The icon shows "ON".</span></div>
+    <div class="step"><div class="n">4</div><b>Safe Mode off</b><span>One click turns back on only the extensions it switched off. Nothing else is touched.</span></div>
+  </div>
+
+  <h3><span class="num">4</span>Risk levels</h3>
+  <table>
+    <tr><th style="width:17%">Level</th><th>What the extension is able to do</th><th style="width:30%">Typical examples</th></tr>
+    <tr><td><span class="lvl l3">High</span></td><td>Rewrite or redirect web traffic, control pages through the debugger, or read and change every site <b>and</b> inject scripts.</td><td>Ad blockers, VPN and proxy extensions</td></tr>
+    <tr><td><span class="lvl l2">Medium</span></td><td>Read and change every site you visit, or inject scripts into pages.</td><td>Grammar checkers, translators, password managers</td></tr>
+    <tr><td><span class="lvl l1">Low</span></td><td>Read cookies or the clipboard, or talk to programs on your computer. Never switched off.</td><td>Cookie and clipboard tools</td></tr>
+    <tr><td><span class="lvl l0">Safe</span></td><td>Limited to specific sites, or no sensitive permissions. Never switched off.</td><td>A helper that only works on one website</td></tr>
+  </table>
+  <p>The user chooses what Safe Mode switches off: <b>High only</b>, or <b>High + Medium</b> (the default).</p>
+
+  <h3><span class="num">5</span>The "Keep on" list</h3>
+  <p>Tick <b>Keep on</b> next to any extension you trust, and Safe Mode will never switch it off. The official agent extensions (Claude, ChatGPT search, Perplexity) are kept on automatically. They are matched by their Chrome Web Store ID, not their name, so a lookalike with the same name is not trusted.</p>
+
+  <div class="keep-together">
+  <h3><span class="num">6</span>What it looks like</h3>
+  <div class="shot">
+    <img src="popup.png" alt="Agent Safe Mode popup">
+    <div class="cap">
+      <p>The popup shows:</p>
+      <ul>
+        <li>How many extensions were scanned, and how many can interfere with an agent.</li>
+        <li>The main button: <b>Turn on Safe Mode</b> / <b>Turn off Safe Mode</b>.</li>
+        <li>The level selector: High only, or High + Medium.</li>
+        <li>Each extension with its risk level, its reasons, its status, and a <b>Keep on</b> box.</li>
+      </ul>
+      <p>Screenshot from a test run with two sample extensions.</p>
+    </div>
+  </div>
+  </div>
+
+  <h3><span class="num">7</span>Privacy</h3>
+  <ul>
+    <li>It needs only two permissions: <b>management</b> (to list extensions and switch them on or off) and <b>storage</b> (to remember your settings on your device).</li>
+    <li>It cannot read websites, chats or passwords.</li>
+    <li>It sends no data to any server. Everything happens on your device.</li>
+  </ul>
+
+  <h3><span class="num">8</span>Example</h3>
+  <div class="example">Sara uses Claude in Chrome to fill in a supplier form. She has 14 extensions installed. The popup shows that 5 of them can interfere (an ad blocker and a VPN rated High, a translator rated Medium, and others). She clicks <b>Turn on Safe Mode</b>: the 5 extensions are switched off and Claude stays on. When the task is done, she clicks <b>Turn off Safe Mode</b> and the 5 extensions come back on.</div>
+
+  <h3><span class="num">9</span>Who it's for</h3>
+  <ul>
+    <li>Everyday users of AI agents in the browser.</li>
+    <li>Professionals who use agents for work: forms, research, shopping.</li>
+    <li>Companies and IT teams (later).</li>
+  </ul>
+
+  <div class="keep-together">
+  <h3><span class="num">10</span>Limits</h3>
+  <ul>
+    <li>It judges extensions by their <b>permissions</b>, not their behavior. It doesn't prove an extension is malicious, only that it is able to interfere.</li>
+    <li>Extensions managed by an admin cannot be switched off.</li>
+    <li>Chrome may sometimes require an extension to be turned back on by hand in <span class="ltr">chrome://extensions</span>. The popup says when this happens.</li>
+    <li>Built for Chrome. It should also work on Chromium browsers (Edge, Brave, Opera) but hasn't been tested on them yet.</li>
+  </ul>
+  </div>
+
+  <h3><span class="num">11</span>Current status</h3>
+  <p class="status">Prototype version 0.1.0 works and was tested in Chrome: scanning, rating, switching off, switching back on, and the "ON" badge. It is not yet published on the Chrome Web Store.</p>
+</section>
+
+<!-- ============ ARABIC ============ -->
+<section class="lang-part ar" lang="ar" dir="rtl">
+  <div class="part-head">
+    <img src="icon128.png" alt="">
+    <div><h2><span class="ltr">Agent Safe Mode</span></h2><p>الشرح باللغة العربية</p></div>
+  </div>
+
+  <h3><span class="num">1</span>باختصار</h3>
+  <p class="oneliner"><span class="ltr">Agent Safe Mode</span> إضافة لمتصفح <span class="ltr">Chrome</span> تكشف الإضافات الأخرى القادرة على تعطيل وكيل الذكاء الاصطناعي في متصفحك أو التحكم فيه، وتوقفها بنقرة واحدة أثناء عمل الوكيل.</p>
+
+  <h3><span class="num">2</span>المشكلة</h3>
+  <p>أصبحت وكلاء الذكاء الاصطناعي، مثل <span class="ltr">Claude in Chrome</span> و<span class="ltr">Gemini in Chrome</span> و<span class="ltr">Copilot</span> في <span class="ltr">Edge</span> و<span class="ltr">Perplexity Comet</span>، تنقر وتكتب وتملأ النماذج نيابةً عنك داخل المتصفح. ويعمل الوكيل في نفس المتصفح مع جميع إضافاتك الأخرى. فمانعات الإعلانات وأدوات الكوبونات والمترجمات وإضافات <span class="ltr">VPN</span> يمكنها تغيير الصفحات وحركة الشبكة التي يقرؤها الوكيل. وينتج عن ذلك مشكلتان:</p>
+  <div class="card-pair">
+    <div class="card"><b>1. التعطيل</b>لا يرى الوكيل الصفحة جيدًا، أو ينقر على العنصر الخطأ، أو تفشل المهمة. دليل حل المشاكل الخاص بـ <span class="ltr">Claude</span> نفسه ينصح بتعطيل الإضافات الأخرى التي قد تتداخل مع الصفحة، دون أن يحدد أيّها.</div>
+    <div class="card warn"><b>2. الاستيلاء</b>أظهرت أبحاث «<span class="ltr">BragJack</span>» سنة 2026 أن إضافة خبيثة يمكنها التلاعب بحركة الشبكة التي يثق بها الذكاء الاصطناعي في المتصفح (الثغرة <span class="ltr">CVE-2026-0628</span> في <span class="ltr">Chrome</span> و<span class="ltr">CVE-2026-55945</span> في <span class="ltr">Edge</span>).</div>
+  </div>
+  <p>اليوم لا توجد طريقة بسيطة لمعرفة الإضافات المسببة للمشكلة. النصيحة الوحيدة هي تعطيلها يدويًا، واحدة تلو الأخرى.</p>
+
+  <h3><span class="num">3</span>كيف تعمل</h3>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><b>الفحص</b><span>تقرأ قائمة الإضافات المثبتة وأذوناتها.</span></div>
+    <div class="step"><div class="n">2</div><b>التقييم</b><span>تعطي كل إضافة مستوى خطورة، مع الأسباب بلغة بسيطة.</span></div>
+    <div class="step"><div class="n">3</div><b>تشغيل الوضع الآمن</b><span>نقرة واحدة توقف الإضافات الخطرة، وتظهر علامة <span class="nw">«<span class="ltr">ON</span>»</span> على الأيقونة.</span></div>
+    <div class="step"><div class="n">4</div><b>إيقاف الوضع الآمن</b><span>نقرة واحدة تعيد تشغيل الإضافات التي أوقفتها فقط، دون المساس بغيرها.</span></div>
+  </div>
+
+  <h3><span class="num">4</span>مستويات الخطورة</h3>
+  <table>
+    <tr><th style="width:15%">المستوى</th><th>ما تستطيع الإضافة فعله</th><th style="width:30%">أمثلة شائعة</th></tr>
+    <tr><td><span class="lvl l3">مرتفع</span></td><td>إعادة كتابة حركة الشبكة أو تحويلها، أو التحكم في الصفحات عبر أداة التصحيح (<span class="ltr">debugger</span>)، أو قراءة وتعديل كل المواقع <b>مع</b> حقن السكربتات.</td><td>مانعات الإعلانات، إضافات <span class="ltr">VPN</span> والبروكسي</td></tr>
+    <tr><td><span class="lvl l2">متوسط</span></td><td>قراءة وتعديل كل موقع تزوره، أو حقن سكربتات في الصفحات.</td><td>مدققات الكتابة، المترجمات، مديرو كلمات المرور</td></tr>
+    <tr><td><span class="lvl l1">منخفض</span></td><td>قراءة ملفات تعريف الارتباط (<span class="ltr">cookies</span>) أو الحافظة، أو التواصل مع برامج على جهازك. لا يتم إيقافها أبدًا.</td><td>أدوات ملفات تعريف الارتباط والحافظة</td></tr>
+    <tr><td><span class="lvl l0">آمن</span></td><td>محصورة في مواقع محددة، أو بدون أذونات حساسة. لا يتم إيقافها أبدًا.</td><td>أداة مساعدة تعمل على موقع واحد فقط</td></tr>
+  </table>
+  <p>يختار المستخدم ما يوقفه الوضع الآمن: <b>المرتفع فقط</b>، أو <b>المرتفع + المتوسط</b> (الخيار الافتراضي).</p>
+
+  <h3><span class="num">5</span>قائمة «<span class="ltr">Keep on</span>» (الإبقاء مشغّلة)</h3>
+  <p>ضع علامة على <b>«<span class="ltr">Keep on</span>»</b> بجانب أي إضافة تثق بها، ولن يوقفها الوضع الآمن أبدًا. إضافات الوكلاء الرسمية (<span class="ltr">Claude</span> و<span class="ltr">ChatGPT search</span> و<span class="ltr">Perplexity</span>) تبقى مشغّلة تلقائيًا. ويتم التعرف عليها بمعرّفها في سوق <span class="ltr">Chrome Web Store</span> وليس باسمها، حتى لا تُعتبر الإضافة المقلِّدة التي تحمل نفس الاسم موثوقة.</p>
+
+  <div class="keep-together">
+  <h3><span class="num">6</span>شكل الأداة</h3>
+  <div class="shot">
+    <img src="popup.png" alt="نافذة Agent Safe Mode">
+    <div class="cap">
+      <p>تعرض النافذة:</p>
+      <ul>
+        <li>عدد الإضافات التي تم فحصها، وعدد الإضافات القادرة على التداخل مع الوكيل.</li>
+        <li>الزر الرئيسي: <b class="ltr">Turn on Safe Mode</b> (تشغيل الوضع الآمن) / <b class="ltr">Turn off Safe Mode</b> (إيقاف الوضع الآمن).</li>
+        <li>اختيار المستوى: المرتفع فقط، أو المرتفع + المتوسط.</li>
+        <li>كل إضافة مع مستوى خطورتها وأسبابه وحالتها، وخانة <b class="ltr">Keep on</b>.</li>
+      </ul>
+      <p>لقطة شاشة من تجربة على إضافتين نموذجيتين.</p>
+    </div>
+  </div>
+  </div>
+
+  <h3><span class="num">7</span>الخصوصية</h3>
+  <ul>
+    <li>تحتاج إذنين فقط: <b class="ltr">management</b> (لعرض الإضافات وتشغيلها وإيقافها) و<b class="ltr">storage</b> (لحفظ إعداداتك على جهازك).</li>
+    <li>لا يمكنها قراءة المواقع أو المحادثات أو كلمات المرور.</li>
+    <li>لا ترسل أي بيانات إلى أي خادم. كل شيء يتم على جهازك.</li>
+  </ul>
+
+  <h3><span class="num">8</span>مثال</h3>
+  <div class="example">سارة تستعمل <span class="ltr">Claude in Chrome</span> لملء نموذج خاص بأحد الموردين. لديها 14 إضافة مثبتة. تُظهر النافذة أن 5 منها يمكن أن تتداخل (مانع إعلانات وإضافة <span class="ltr">VPN</span> بمستوى مرتفع، ومترجم بمستوى متوسط، وغيرها). تنقر على <b>تشغيل الوضع الآمن</b>: تتوقف الإضافات الخمس ويبقى <span class="ltr">Claude</span> مشغّلًا. وبعد انتهاء المهمة تنقر على <b>إيقاف الوضع الآمن</b> فتعود الإضافات الخمس للعمل.</div>
+
+  <h3><span class="num">9</span>لمن هذه الأداة؟</h3>
+  <ul>
+    <li>المستخدمون العاديون لوكلاء الذكاء الاصطناعي في المتصفح.</li>
+    <li>المحترفون الذين يستعملون الوكلاء في العمل: النماذج، البحث، التسوق.</li>
+    <li>الشركات وفرق تقنية المعلومات (لاحقًا).</li>
+  </ul>
+
+  <div class="keep-together">
+  <h3><span class="num">10</span>الحدود</h3>
+  <ul>
+    <li>تحكم على الإضافات من خلال <b>أذوناتها</b>، لا من خلال سلوكها. فهي لا تثبت أن الإضافة خبيثة، بل فقط أنها قادرة على التداخل.</li>
+    <li>لا يمكن إيقاف الإضافات التي يديرها مسؤول النظام (<span class="ltr">admin</span>).</li>
+    <li>قد يطلب <span class="ltr">Chrome</span> أحيانًا إعادة تشغيل إضافة يدويًا من صفحة <span class="ltr">chrome://extensions</span>، وتُنبّه النافذة إلى ذلك.</li>
+    <li>مصممة لـ <span class="ltr">Chrome</span>. يُفترض أن تعمل على المتصفحات المبنية على <span class="ltr">Chromium</span> (<span class="ltr">Edge</span> و<span class="ltr">Brave</span> و<span class="ltr">Opera</span>)، لكنها لم تُختبر عليها بعد.</li>
+  </ul>
+  </div>
+
+  <h3><span class="num">11</span>الحالة الحالية</h3>
+  <p class="status">النسخة التجريبية <span class="ltr">0.1.0</span> تعمل وتم اختبارها في <span class="ltr">Chrome</span>: الفحص، والتقييم، والإيقاف، وإعادة التشغيل، وعلامة «<span class="ltr">ON</span>». لم تُنشر بعد في متجر <span class="ltr">Chrome</span> الإلكتروني.</p>
+</section>
+
+</body>
+</html>
